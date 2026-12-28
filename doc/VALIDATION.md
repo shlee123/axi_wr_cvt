@@ -1,0 +1,24 @@
+# 驗證紀錄
+
+## 已執行
+
+使用 Verilator 5.054 進行 RTL lint 與功能模擬。RTL lint 通過。測試平台以 Verilog-2001 撰寫，使用 $clog2 等常見擴充。
+
+Verilator 回歸使用 seeds 123、456，以下各組均通過。
+
+| AXI_DATA_WIDTH | DRAM_DATA_WIDTH |
+|---:|---:|
+| 32 | 128 |
+| 1024 | 128 |
+| 1024 | 8 |
+| 8 | 1024 |
+| 8 | 8 |
+| 512 | 128 |
+
+測試涵蓋 INCR、WRAP、Narrow、非對齊、BL4、BL8、跨區塊、WSTRB 遮罩、全零 Strobe、256 beats、4KB 跨界、非法 AW、提早與缺少 WLAST、B 與 Scheduler 背壓、FIFO 滿載讀寫、Reset 清空及連續 W beat 吞吐量。測試平台比對位址、順序、Last、Strobe、有效資料及 B Response。
+
+另使用 seed 777 對 32/128、512/128、1024/128 執行含同 cycle 下一筆 AW 與 Reset 清空的定向測試。
+
+## 限制
+
+VCS 與 Icarus Verilog 的執行環境在本次工作中不可用。Makefile 已提供對應目標，仍需在你的 WSL 或 EDA 伺服器實際編譯與模擬。未執行目標製程合成、STA 或 formal verification。RTL 使用寬資料的組合式 byte steering，需依目標時脈與面積評估。
