@@ -9,12 +9,41 @@ Verilog write converter from AXI AW/W FIFO interfaces to a BL4-entry DRAM Schedu
 - `tb/tb_axi_wr_cvt.v` — self-checking byte-addressed reference model, directed and seeded random tests
 - `Makefile` — simulator targets and regression
 
+## WSL 本機 Icarus Verilog
+
+在 Ubuntu/Debian WSL 的專案目錄執行
+
+```bash
+cd /mnt/e/RTL_Projects/axi_wr_cvt
+git status -sb
+git pull --ff-only origin main
+make check_iverilog
+```
+
+若缺少工具，執行下列安裝指令。若連 make 都尚未安裝，可先執行 `bash scripts/setup_iverilog.sh --install`。此指令會使用 apt-get 更新套件索引，並透過 sudo 安裝 iverilog 與 make。已安裝時不會重新安裝。
+
+```bash
+make setup_iverilog
+make sim_iverilog
+make regress_iverilog
+```
+
+`make sim` 等同 `make sim_iverilog`。指定測試參數與種子可執行 `make sim_iverilog AXI_WIDTH=32 DRAM_WIDTH=128 SEED=456`。回歸種子可用 `IVERILOG_SEEDS="123 456 777"` 覆寫。
+
+```bash
+make wave AXI_WIDTH=32 DRAM_WIDTH=128
+# VCD: build/axi_wr_cvt.vcd
+gtkwave build/axi_wr_cvt.vcd  # 若已安裝 GTKWave
+```
+
+若需 GTKWave，可自行執行 `sudo apt-get install gtkwave`。VS Code 可從 Run Task 選擇 Icarus simulation、wave 或 regression。
+
 ## Run
 
 From the project directory
 
 ```bash
-make sim                         # Icarus Verilog
+make sim_iverilog                # Icarus Verilog
 make sim_vcs                     # Synopsys VCS
 make sim_verilator               # Verilator 5 with C++20 compiler
 make sim AXI_WIDTH=32 DRAM_WIDTH=128 SEED=456

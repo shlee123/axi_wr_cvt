@@ -9,6 +9,14 @@ module tb_axi_wr_cvt;
     localparam GR_BYTES = 2*BL_BYTES;
     localparam ADDR_BITS = 32-$clog2(BL_BYTES);
     localparam TAG_BITS = 5;
+    // Optional VCD dumping for Icarus/GTKWave or other VCD viewers.
+    reg [8*512-1:0] vcd_path;
+    initial begin
+        if ($value$plusargs("VCD=%s", vcd_path)) begin
+            $dumpfile(vcd_path);
+            $dumpvars(0, tb_axi_wr_cvt);
+        end
+    end
     reg clk=0;
     always #5 clk=~clk;
     reg rst_n=0, mode=0;

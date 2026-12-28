@@ -6,12 +6,16 @@
       "type": "shell",
       "command": "make",
       "args": [
-        "sim"
+        "sim_iverilog"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "problemMatcher": []
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
     },
     {
       "label": "RTL: VCS simulation",
@@ -47,18 +51,62 @@
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "problemMatcher": [],
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      }
+      "problemMatcher": []
     },
     {
-      "label": "RTL: regression",
+      "label": "RTL: Verilator regression",
       "type": "shell",
       "command": "make",
       "args": [
         "regress"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "RTL: Icarus setup",
+      "type": "shell",
+      "command": "make",
+      "args": [
+        "setup_iverilog"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "RTL: Icarus check",
+      "type": "shell",
+      "command": "make",
+      "args": [
+        "check_iverilog"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "RTL: Icarus regression",
+      "type": "shell",
+      "command": "make",
+      "args": [
+        "regress_iverilog"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "RTL: Icarus wave",
+      "type": "shell",
+      "command": "make",
+      "args": [
+        "wave"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
