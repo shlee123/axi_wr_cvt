@@ -1,0 +1,14 @@
+# Generated simulator / synthesis outputs
+/build/
+/obj_dir/
+/work/
+*.vcd
+*.fst
+*.fsdb
+*.vpd
+*.vdb/
+*.wlf
+*.jou
+*.log
+__pycache__/
+/axi_wr_cvt_progress.zip

@@ -2,15 +2,16 @@ module axi_wr_cvt #(
     parameter AXI_DATA_WIDTH       = 1024,
     parameter DRAM_CH              = 1,
     parameter DRAM_DATA_WIDTH      = 128,
-    parameter DRAM_BURST_ADDR      = 25,
+    parameter DRAM_BURST_ADDR      = 32 - $clog2(DRAM_BURST_BYTES),
     parameter W_BUF_ADDR_WIDTH     = 3,
-    parameter DRAM_BURST_WIDTH     = 1024,
-    parameter DRAM_BURST_BYTES     = 128,
+    parameter DRAM_BURST_WIDTH     = DRAM_DATA_WIDTH * 4,
+    parameter DRAM_BURST_BYTES     = DRAM_BURST_WIDTH / 8,
     parameter DRAM_BURST_BYTES_LOG2 = $clog2(DRAM_BURST_BYTES),
     parameter TIME_TAG_WIDTH       = 5
 ) (
     input  wire clk_i,
     input  wire rst_n_i,
+    input  wire burst_mode,  // 0: BL4, 1: BL8
 
     input  wire aw_fifo_rd_valid_i,
     input  wire [44+TIME_TAG_WIDTH:0] aw_fifo_rd_rdata_i,
