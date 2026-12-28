@@ -1,0 +1,5 @@
+# Keep Linux/WSL source and executable scripts portable across Windows checkouts.
+*.sh text eol=lf
+Makefile text eol=lf
+*.v text eol=lf
+*.sv text eol=lf
