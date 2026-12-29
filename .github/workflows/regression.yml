@@ -1,0 +1,38 @@
+name: RTL regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  icarus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install simulators
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog verilator
+          make check_iverilog
+          verilator --version
+      - name: Verilator RTL lint
+        run: make lint
+      - name: FIFO unit test
+        run: make sim_fifo
+      - name: AXI converter regression (six widths, two seeds)
+        run: |
+          make regress_iverilog
+          for pair in 32-128 1024-128 1024-8 8-1024 8-8 512-128; do
+            for seed in 123 456; do
+              log="build/icarus/$pair-seed-$seed/icarus.log"
+              grep -E "^PASS axi_wr_cvt AXI=${pair%-*} DRAM=${pair#*-} " "$log"
+              echo "- PASS $pair seed $seed" >> "$GITHUB_STEP_SUMMARY"
+            done
+          done
