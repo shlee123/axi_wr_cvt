@@ -5,7 +5,8 @@ Verilog write converter from AXI AW/W FIFO interfaces to a BL4-entry DRAM Schedu
 ## Files
 
 - `rtl/axi_wr_cvt.v` — AXI write conversion, address checking, grouping and response handling
-- `rtl/axi_fifo.v` — synchronous FIFO with full simultaneous push/pop support
+- `rtl/axi_fifo.v` — AXI ready/valid FIFO wrapper, blocking writes while full
+- `rtl/single_clock_fifo.v` — single-clock FIFO with extended pointers and registered head prefetch
 - `tb/tb_axi_wr_cvt.v` — self-checking byte-addressed reference model, directed and seeded random tests
 - `Makefile` — simulator targets and regression
 
@@ -44,6 +45,8 @@ From the project directory
 
 ```bash
 make sim_iverilog                # Icarus Verilog
+make sim_fifo                    # FIFO unit test with Icarus
+make sim_fifo_verilator          # FIFO unit test with Verilator
 make sim_vcs                     # Synopsys VCS
 make sim_verilator               # Verilator 5 with C++20 compiler
 make sim AXI_WIDTH=32 DRAM_WIDTH=128 SEED=456

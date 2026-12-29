@@ -23,5 +23,6 @@ AW FIFO ──► 地址與長度檢查 ──┐
 ## 除錯重點
 
 - 非法 AW（例如跨 4 KB 或非法 WRAP）仍接收 W，禁止寫入 wr_buffer，回覆 SLVERR。WLAST 提早或缺失同樣回覆 SLVERR，但保留已寫資料，eaddr 仍依原 AW 計算。
-- [axi_fifo.v](../rtl/axi_fifo.v) 預設在轉換器中配置 8 筆。滿載時允許同週期讀寫，空載時沒有旁路。Scheduler 停等時輸出必須穩定。
+- [axi_fifo.v](../rtl/axi_fifo.v) 包裝 [single_clock_fifo.v](../rtl/single_clock_fifo.v)，轉換器預設配置 8 筆。滿載時禁止寫入，即使同週期讀取也要等 full 解除。包裝模組保留 full_o。Scheduler 停等時輸出保持穩定。
+- 底層 FIFO 使用多一位的讀寫指標判斷滿空。讀取端在時脈邊緣預取下一個隊首，寫入位址與預取位址相同時直接轉送寫入資料。RAM 與讀取路徑依提供的圖片實作，寫入時額外以 full 保護 RAM。
 - [測試平台](../tb/tb_axi_wr_cvt.v) 的 plan 和 flush_group 建立預期資料，run_tx 和 back_to_back 驅動交易。比對錯誤時先確認位寬、seed、burst_mode 和握手時序。

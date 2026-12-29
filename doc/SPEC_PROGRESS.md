@@ -42,7 +42,7 @@
 - 同一 BL4/BL8 區塊內的 WRAP 資料合併。切換區塊時依傳輸順序輸出，允許之後再次輸出相同區塊。
 - order 維持原始 AWORDER。全零 strobe 的 entry 仍輸出。
 - axi_fifo 的 DEPTH 為 2 的次方，至少 2。W_BUF_ADDR_WIDTH >= 1，預設 3，深度 8。
-- full_o 反映目前佔用量。FIFO 滿載時可同 cycle 讀寫。Empty 時無同 cycle 旁路，寫入後下一 cycle 才能讀取。讀取無效時資料不限制。
+- full_o 反映目前佔用量。FIFO 滿載時禁止寫入，即使同 cycle 讀取也須等 full 解除。Empty 時無同 cycle 旁路，寫入後下一 cycle 才能讀取。讀取無效時資料不限制。axi_fifo 使用 single_clock_fifo，讀取端需提供隊首資料。
 - Scheduler valid/ready 停等期間保持全部輸出穩定。
 
 ## Response 與錯誤

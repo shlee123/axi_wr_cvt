@@ -41,3 +41,7 @@ wsl make regress_iverilog
 若要重現 32/128、seed 456 並產生波形，可執行 `wsl make wave AXI_WIDTH=32 DRAM_WIDTH=128 SEED=456`，查看 `build/axi_wr_cvt.vcd`。
 
 在 Codex 開啟專案根目錄後，可直接要求「請讀取 AGENTS.md 和 doc/PROGRESS.md，確認分支及回歸結果，再依 doc/TODO.md 討論下一步」。更多指令見 [README](../README.md)。
+
+## FIFO 結構更新
+
+axi_fifo 改為包裝 single_clock_fifo。依提供的圖片採用延伸讀寫指標、RAM、隊首預取與同位址寫入轉送。依確認結果，滿載時禁止寫入，並保留 full_o。驗證結果見 [VALIDATION](VALIDATION.md)。

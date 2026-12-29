@@ -1,5 +1,11 @@
 # 驗證紀錄
 
+## FIFO 更新
+
+Verilator 5.054 的 RTL lint 與 `make sim_fifo_verilator` 通過。FIFO 測試涵蓋滿載禁止寫入、讀寫交錯、指標回繞及空載寫入轉送。
+
+`make regress` 使用 seeds 123、456，六組 AXI/DRAM 位寬共 12/12 通過。此結果使用滿載禁止寫入的行為。更新後的 Icarus 與 VCS 尚待在對應環境執行。
+
 ## 已執行
 
 使用 Verilator 5.054 進行 RTL lint 與功能模擬。RTL lint 通過。測試平台以 Verilog-2001 撰寫，使用 $clog2 等常見擴充。

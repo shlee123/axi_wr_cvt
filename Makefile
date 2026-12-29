@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 TOP := tb_axi_wr_cvt
-RTL := rtl/axi_fifo.v rtl/axi_wr_cvt.v
+RTL := rtl/single_clock_fifo.v rtl/axi_fifo.v rtl/axi_wr_cvt.v
 TB := tb/tb_axi_wr_cvt.v
 BUILD ?= build
 AXI_WIDTH ?= 1024
@@ -14,10 +14,11 @@ IVERILOG ?= iverilog
 VVP ?= vvp
 VCS ?= vcs
 VERILATOR ?= verilator
-.PHONY: all sim sim_iverilog check_iverilog setup_iverilog regress_iverilog wave sim_vcs sim_verilator lint regress clean help
+.PHONY: all sim sim_iverilog check_iverilog setup_iverilog regress_iverilog wave sim_vcs sim_verilator sim_fifo sim_fifo_verilator lint regress clean help
 all: sim
 help:
 	@echo 'make check_iverilog, setup_iverilog, sim_iverilog (or sim), wave, regress_iverilog'
+	@echo 'FIFO unit test: sim_fifo (Icarus), sim_fifo_verilator'
 	@echo 'Other targets: sim_vcs, sim_verilator, lint, regress, clean'
 	@echo 'Overrides: AXI_WIDTH=1024 DRAM_WIDTH=128 SEED=123'
 $(BUILD):
@@ -53,6 +54,16 @@ sim_verilator: | $(BUILD)
 	grep -q 'PASS axi_wr_cvt' $(BUILD)/verilator.log
 lint:
 	$(VERILATOR) --lint-only --language 1364-2005 --top-module axi_wr_cvt $(RTL)
+sim_fifo: check_iverilog | $(BUILD)
+	$(IVERILOG) -g2005 -s tb_single_clock_fifo -o $(BUILD)/fifo_sim rtl/single_clock_fifo.v rtl/axi_fifo.v tb/tb_single_clock_fifo.v
+	$(VVP) $(BUILD)/fifo_sim | tee $(BUILD)/fifo.log
+	grep -q 'PASS single_clock_fifo' $(BUILD)/fifo.log
+	! grep -q 'FAIL' $(BUILD)/fifo.log
+sim_fifo_verilator: | $(BUILD)
+	$(VERILATOR) --binary --timing --language 1364-2005 --top-module tb_single_clock_fifo -CFLAGS -std=c++20 --Mdir $(BUILD)/fifo_verilator -Wno-fatal rtl/single_clock_fifo.v rtl/axi_fifo.v tb/tb_single_clock_fifo.v
+	$(BUILD)/fifo_verilator/Vtb_single_clock_fifo | tee $(BUILD)/fifo.log
+	grep -q 'PASS single_clock_fifo' $(BUILD)/fifo.log
+	! grep -q 'FAIL' $(BUILD)/fifo.log
 regress:
 	@for pair in 32:128 1024:128 1024:8 8:1024 8:8 512:128; do \
 	  a=$$(echo $$pair | cut -d: -f1); d=$$(echo $$pair | cut -d: -f2); \
